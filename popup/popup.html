@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html lang="en">
+	<head>
+		<meta charset="UTF-8" />
+		<title>AI README Generator</title>
+		<link rel="stylesheet" href="popup.css" />
+		<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+		<script src="https://unpkg.com/lucide-icons/dist/umd/lucide.min.js"></script>
+	</head>
+	<body>
+		<div class="popup-container">
+			<header>
+				<h1><i data-lucide="book-open-text"></i> AI ReadMe Writer</h1>
+				<div class="actions">
+					<button id="reloadBtn" title="Regenerate">
+						<i data-lucide="refresh-ccw"></i>
+					</button>
+					<button id="optionsLink" title="Settings">
+						<i data-lucide="settings"></i>
+					</button>
+				</div>
+			</header>
+
+			<main>
+				<div class="model-info">
+					<span id="modelName">Model: Mixtral 8x7B</span>
+				</div>
+
+				<div class="controls">
+					<button id="analyzeBtn">
+						<i data-lucide="rocket"></i> Analyze & Generate
+					</button>
+					<select id="toneSelect" title="Tone">
+						<option value="concise">Concise</option>
+						<option value="friendly">Friendly</option>
+						<option value="detailed">Detailed</option>
+						<option value="enterprise">Enterprise</option>
+					</select>
+				</div>
+
+				<div id="statusArea">
+					<span id="status">Ready.</span>
+					<div id="loader" class="hidden"></div>
+				</div>
+
+				<textarea
+					id="output"
+					placeholder="Generated README will appear here..."
+					readonly></textarea>
+
+				<div class="output-actions">
+					<button id="copyBtn" disabled>
+						<i data-lucide="copy"></i> Copy
+					</button>
+					<button id="downloadBtn" disabled>
+						<i data-lucide="download"></i> Download
+					</button>
+				</div>
+			</main>
+
+			<footer>
+				<small>💡 Tip: Uses OpenRouter AI — Mixtral 8x7B</small>
+			</footer>
+		</div>
+
+		<script src="popup.js"></script>
+		<script>
+			lucide.createIcons();
+		</script>
+	</body>
+</html>

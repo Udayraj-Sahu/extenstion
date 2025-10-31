@@ -1,0 +1,29 @@
+{
+  "manifest_version": 3,
+  "name": "GitHub Readme Writer (AI)",
+  "version": "1.0.0",
+  "description": "Analyze a GitHub repo and generate a professional README.md with AI.",
+  "permissions": ["activeTab", "scripting", "storage"],
+  "host_permissions": [
+    "https://api.openai.com/*",
+    "https://raw.githubusercontent.com/*",
+    "https://api.github.com/*",
+    "https://github.com/*"
+  ],
+  "action": {
+    "default_title": "README Generator",
+    "default_popup": "popup/popup.html"
+  },
+  "background": {
+    "service_worker": "background.js",
+    "type": "module"
+  },
+  "options_page": "options/options.html",
+  "content_scripts": [
+    {
+      "matches": ["https://github.com/*/*"],
+      "js": ["content.js"],
+      "run_at": "document_idle"
+    }
+  ]
+}

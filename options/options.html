@@ -1,0 +1,34 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>GitHub Readme Writer — Options</title>
+  <link rel="stylesheet" href="options.css">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+</head>
+<body>
+  <main>
+    <h1>GitHub Readme Writer — Options</h1>
+    <p>Store your OpenAI API key securely in Chrome Sync storage.</p>
+
+    <label for="apiKey">OpenAI API Key</label>
+    <input id="apiKey" type="password" placeholder="sk-..." />
+
+    <div class="row">
+      <button id="saveBtn">Save</button>
+      <span id="status"></span>
+    </div>
+
+    <details>
+      <summary>How to get an API Key?</summary>
+      <ol>
+        <li>Sign in to your OpenAI account.</li>
+        <li>Create a new API key.</li>
+        <li>Paste it here and click <strong>Save</strong>.</li>
+      </ol>
+    </details>
+  </main>
+
+  <script src="options.js"></script>
+</body>
+</html>
